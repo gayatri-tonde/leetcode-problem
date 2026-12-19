@@ -1,19 +1,21 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int n = nums.length-1;
-        int j = 0;
-        while (j <= n/2){
-            int counter = 0;
-            for(int i = 0; i <= n; i++){
-                if(nums[j] == nums[i] ){
+        int left = 0;
+        int n = nums.length;
+        while(left < n ){
+            int right = left + 1;
+            int counter = 1;
+            while(right < n){
+                if(nums[left] == nums[right]){
                     counter++;
                 }
+                right++;
             }
             if(counter > n/2){
-                return nums[j];
-            }
-            j++;
+                    return nums[left];
+                }
+            left++;
         }
-        return nums[0];
+        return 0;
     }
 }
